@@ -1,12 +1,27 @@
 @import "../src/input.css";
+/* Fonts served from this site (no third-party font requests), the same two the RenalTracker app uses: Inter for text,
+   Source Serif 4 for headings. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
 
 /* Dark mode here is driven by <html class="dark"> instead of the visitor's OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Page-only: deeper, cooler surfaces than the shared brand greens. */
 @theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+
   --color-brand-900: #08110f;
   --color-brand-800: #101f1b;
+
+  /* One colour per nutrient, as in the app (its dark-mode values, since this page is always dark). */
+  --color-sodium: #94b6e0;
+  --color-potassium: #e2ab55;
+  --color-phosphorus: #bba4e4;
+  --color-protein: #8fc0ae;
+  --color-carbs: #d6b874;
+  --color-fiber: #9fca80;
 }
 
 /* Soft brand-tinted glow behind the hero; sits on the body so it scrolls away naturally. */
@@ -15,4 +30,12 @@ html.dark body {
     radial-gradient(60rem 32rem at 85% -8%, rgb(61 133 112 / 0.2), transparent 65%),
     radial-gradient(40rem 26rem at -10% 18%, rgb(249 122 66 / 0.07), transparent 65%);
   background-repeat: no-repeat;
+}
+
+/* Headings in the serif, Noom-style, like the app's screen titles. Unlayered so it beats the shared .section-title
+   component, and scoped to this page (body.rt-page) so the rest of the site keeps its look. */
+.rt-page .section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
