@@ -145,6 +145,71 @@
         </div>
       </section>
 
+      <!-- ======================= TRUST: SOCIAL PROOF AND BACKING ======================= -->
+      <!--
+        A light band on the dark page, like the one on /book/, so the partner logos (which have dark parts) stay legible.
+        The numbers are the book's: keep them in step with book/index.html (stats band and aggregateRating).
+      -->
+      <section id="trust" class="bg-cream-50 py-12 text-brand-900 sm:py-14" aria-labelledby="trust-title">
+        <div class="container-page">
+          <p id="trust-title" class="text-center text-sm font-semibold uppercase tracking-wide text-brand-600">
+            From the team behind <em class="font-display text-base normal-case not-italic sm:text-lg">The Kidney-Friendly Food List</em>
+          </p>
+
+          <dl class="mt-8 grid grid-cols-2 gap-6 text-center sm:grid-cols-4">
+            <div>
+              <dt class="sr-only">Copies sold</dt>
+              <dd class="font-display text-3xl font-semibold text-brand-800 sm:text-4xl">42,000+</dd>
+              <dd class="mt-1 text-sm text-brand-800/70">Copies of the food list sold</dd>
+            </div>
+            <div>
+              <dt class="sr-only">Average rating</dt>
+              <dd class="font-display text-3xl font-semibold text-brand-800 sm:text-4xl">4.9/5</dd>
+              <dd class="mt-1 text-sm text-brand-800/70">
+                <span aria-hidden="true" class="text-accent-600">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Average reader rating
+              </dd>
+            </div>
+            <div>
+              <dt class="sr-only">Verified reviews</dt>
+              <dd class="font-display text-3xl font-semibold text-brand-800 sm:text-4xl">128</dd>
+              <dd class="mt-1 text-sm text-brand-800/70">Verified reviews</dd>
+            </div>
+            <div>
+              <dt class="sr-only">Founded</dt>
+              <dd class="font-display text-3xl font-semibold text-brand-800 sm:text-4xl">2018</dd>
+              <dd class="mt-1 text-sm text-brand-800/70">Helping kidney patients since</dd>
+            </div>
+          </dl>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <img src="/images/avatar-1.svg" alt="" width="40" height="40" loading="lazy" class="rounded-full ring-2 ring-cream-50" />
+            <img src="/images/avatar-2.svg" alt="" width="40" height="40" loading="lazy" class="-ml-3 rounded-full ring-2 ring-cream-50" />
+            <img src="/images/avatar-3.svg" alt="" width="40" height="40" loading="lazy" class="-ml-3 rounded-full ring-2 ring-cream-50" />
+            <img src="/images/avatar-4.svg" alt="" width="40" height="40" loading="lazy" class="-ml-3 rounded-full ring-2 ring-cream-50" />
+            <p class="ml-2 text-sm font-medium text-brand-800/80">Loved by kidney patients &amp; caregivers nationwide</p>
+          </div>
+
+          <div class="mt-10 border-t border-brand-100 pt-8">
+            <p class="text-center text-xs font-semibold uppercase tracking-wide text-brand-800/60">
+              Recognized by leading kidney health organizations
+            </p>
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+              <img src="/images/logos/asn-logo.png" alt="American Society of Nephrology" width="400" height="134" loading="lazy" class="h-8 w-auto sm:h-9" />
+              <img src="/images/logos/kidneyx-logo.png" alt="KidneyX Kidney Innovation Accelerator" width="400" height="104" loading="lazy" class="h-7 w-auto sm:h-8" />
+              <img src="/images/logos/eithealth-logo.png" alt="EIT Health" width="400" height="175" loading="lazy" class="h-9 w-auto sm:h-10" />
+              <img
+                src="/images/logos/hhs-cto-logo.png"
+                alt="U.S. Department of Health and Human Services, Office of the Chief Technology Officer"
+                width="400"
+                height="183"
+                loading="lazy"
+                class="h-9 w-auto sm:h-10"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ======================= HOW IT WORKS ======================= -->
       <section id="how-it-works" class="section bg-white dark:bg-brand-800/60" aria-labelledby="how-title">
         <div class="container-page">
@@ -179,6 +244,47 @@
               </p>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <!-- ======================= PEOPLE ======================= -->
+      <!--
+        The people behind the plans (founder, 2026-12-04).
+        - Co-author: Janeth Kingston, BSN, RN, summarized from her Amazon author page. She agreed to be featured; her
+          photo is from blog.renaltracker.com.
+        - Next: member testimonials, re-using real RenalTracker testimonials with the members' consent. Add them as more
+          cards in this list (switch it to md:grid-cols-2). Never invent a member or a quote.
+      -->
+      <section id="people" class="section" aria-labelledby="people-title">
+        <div class="container-page">
+          <p class="eyebrow dark:text-brand-300">The people behind it</p>
+          <h2 id="people-title" class="section-title dark:text-white">Made for people like you.</h2>
+          <p class="section-lede dark:text-brand-100">
+            No two kidney diets are the same. Every plan starts from your stage, your other conditions and the food you
+            like.
+          </p>
+
+          <ul class="mt-10 grid max-w-3xl gap-6">
+            <li class="card flex flex-col dark:bg-brand-800 dark:ring-white/10">
+              <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <img
+                  src="/images/janeth-kingston.avif"
+                  alt="Janeth Kingston"
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                  class="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-brand-600"
+                />
+                <div>
+                  <p class="text-sm font-semibold uppercase tracking-wide text-brand-300">Co-author</p>
+                  <p class="font-display text-2xl font-semibold text-white">Janeth Kingston, BSN, RN</p>
+                  <p class="text-base text-brand-200">Co-author, <em>The Kidney-Friendly Food List</em></p>
+                </div>
+              </div>
+              <ul aria-label="About her" class="mt-4 flex flex-wrap gap-2"><li class="rounded-full border border-brand-600 px-3 py-1 text-sm text-brand-100">Nephrology nurse</li><li class="rounded-full border border-brand-600 px-3 py-1 text-sm text-brand-100">10+ years in kidney care</li><li class="rounded-full border border-brand-600 px-3 py-1 text-sm text-brand-100">KidneyX award, 2019</li></ul>
+              <p class="mt-4 text-lg leading-relaxed text-brand-100">A nephrology nurse for more than ten years, in the US and Europe. Her research received a KidneyX award from the American Society of Nephrology in 2019 and has been presented at Kidney Week and ERA-EDTA. Since 2017, she and her team have helped more than 10,000 people with CKD manage their diet.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
