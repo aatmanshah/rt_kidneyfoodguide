@@ -111,6 +111,27 @@
     @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600;
   }
 
+  /* Star rating with a partly filled last star: <span class="stars" style="--rating: 4.7"></span>. Five faint stars,
+     with the filled ones clipped to rating / 5 of the width on top. Colour comes from the text colour. */
+  .stars {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .stars::before {
+    content: "\2605\2605\2605\2605\2605";
+    color: color-mix(in srgb, currentColor 25%, transparent);
+  }
+  .stars::after {
+    content: "\2605\2605\2605\2605\2605";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--rating, 5) / 5 * 100%);
+    overflow: hidden;
+  }
+
   .reveal {
     @apply opacity-0 translate-y-4 transition-all duration-700 ease-out;
   }
