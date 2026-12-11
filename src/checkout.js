@@ -97,10 +97,17 @@ export async function verifyOrder({ checking, found, missing, error }) {
     if (response.status === 404) return show(missing), true;
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const order = await response.json();
-    if (!order.paid || !order.downloadUrl) return show(missing), true;
+    const downloadLinks = found.querySelectorAll("[data-download-link]");
+    // A page with a download button needs a download URL; a shipped product's page has none.
+    if (!order.paid || (downloadLinks.length && !order.downloadUrl)) return show(missing), true;
 
-    for (const link of found.querySelectorAll("[data-download-link]")) {
+    for (const link of downloadLinks) {
       link.href = order.downloadUrl;
+    }
+    const shipTo = found.querySelector("[data-ship-to]");
+    if (shipTo && order.shipTo) {
+      shipTo.textContent = `Shipping to ${order.shipTo}.`;
+      shipTo.hidden = false;
     }
     const emailNote = found.querySelector("[data-order-email]");
     if (emailNote && order.email) {

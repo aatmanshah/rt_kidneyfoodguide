@@ -1,9 +1,29 @@
 # Physical products (the Food List Book and anything shipped)
 
-**Status (2026-11-13): not built.** This is phase 3 of `docs/stripe-checkout-design.md`. Physical products need
-real server work in pod_processor *once*, then every later physical product is just a catalog entry like a PDF.
-Build it as its own PR in pod_processor before making any physical product page. Don't route a physical product
-through the digital flow: the buyer would pay and nothing would ship.
+**Status: built 2026-12-11** for the Food List Book (pod_processor `physical-checkout`, website
+`food-list-book-checkout`). A new physical product is now a catalog entry with `shipping=STANDARD_SHIPPING` (or its
+own `Shipping`), a sandbox price, tagged buy buttons and a shipping thank-you page. The sections below describe what
+was built, so later changes stay consistent with it.
+
+**Shipping rule (decided by the user):** $5.99 flat (`Standard shipping (USPS)`, 2-5 business days), free when the
+order's item subtotal is $50 or more, US only, one copy per order. It's `STANDARD_SHIPPING` in `checkout/catalog.py`
+and is sent to Stripe as an inline rate (`shipping_rate_data`), so nothing is set up in the Dashboard. The threshold
+uses the subtotal before promo codes, because the rate is fixed when the session is created. With one $29 copy per
+order the book always pays shipping; the $50 rule matters once multiple copies or bundles exist.
+
+**Adding another physical product:**
+- If its parcel isn't the Food List Book's (9×6×1 in, 8 oz), first move `PARCEL` from
+  `workers/fulfillment_worker.py` into the catalog. The worker labels every row with that one size today.
+- Thank-you page: copy `book/thank-you/index.html`, not the PDF template. It has `data-ship-to` and no download link.
+- Run `check_product.py`; it knows physical products (shipping settings required, no PDF, `data-ship-to` hook).
+
+**Local test against the TEST spreadsheet:** start the API with `CHECKOUT_FULFILLMENT_ENABLED=true` and
+`GOOGLE_SHEET_ID`, `GOOGLE_WORKSHEET_NAME`, `GOOGLE_FULFILLMENT_WORKSHEET_NAME` and
+`GOOGLE_FULFILLMENT_WORKSHEET_EXPECTED_COLUMN_NUMBER` set from their `TEST_...` values in `pod_processor/.env`. Refuse
+to start if `TEST_GOOGLE_SHEET_ID` is empty or equals `GOOGLE_SHEET_ID`. For labels, run
+`python main.py --fulfillment-worker` with `EASYPOST_API_KEY` set to `EASYPOST_TEST_API_KEY` (starts `EZTK`) and
+the same test-sheet variables, after checking that only your test order is NOT_STARTED there. On 2026-12-11 this
+produced one orders row, one fulfillment row, "duplicate" for both replayed events, and an EasyPost test label.
 
 ## What already exists (reuse it, don't rebuild it)
 
@@ -28,7 +48,7 @@ fulfillment worker (python main.py --fulfillment-worker) ─▶ reads NOT_STARTE
 *every* field, including the buyer's email, for words like "book". `book.lover@gmail.com` buying a PDF would get
 a shipping row. For Stripe orders, decide from the catalog's `kind`, never by calling `process_sale()`.
 
-## What to build in pod_processor (one PR)
+## What was built in pod_processor
 
 1. **Catalog** (`checkout/catalog.py`): add `Kind.PHYSICAL` handling and the shipping fields a product needs:
    allowed countries (`["US"]` today), a Stripe shipping rate ID or `None` for free shipping (the `/book/`

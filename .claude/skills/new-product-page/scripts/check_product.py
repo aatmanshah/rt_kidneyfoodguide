@@ -7,7 +7,7 @@ Run from the pod_processor folder with its venv:
     venv/bin/python <skill>/scripts/check_product.py harvest-recipes [--no-stripe]
 
 Checks:
-  pod_processor  catalog entry exists, is digital, has the paths/files it needs; the paid file is in
+  pod_processor  catalog entry exists, is digital or physical, has the paths/files/shipping it needs; the paid file is in
                  private_downloads/ and not git-ignored (so it deploys)
   website        landing page exists; every buy button carries data-checkout-product=<slug>; it loads
                  /src/main.js; thank-you page has the hooks src/checkout.js needs, is noindex, and links no file;
@@ -53,9 +53,14 @@ def main() -> int:
         return 1
 
     # ---- pod_processor
-    if product.kind is not Kind.DIGITAL:
-        bad("kind is not DIGITAL; physical/subscription checkout isn't built yet: see references/physical-products.md "
-            "or references/subscriptions.md, and update this checker when it is")
+    if product.kind not in (Kind.DIGITAL, Kind.PHYSICAL):
+        bad(f"kind {product.kind.value!r} isn't built yet (subscriptions: see references/subscriptions.md); "
+            "update this checker when it is")
+    if product.kind is Kind.PHYSICAL:
+        if getattr(product, "shipping", None) is None:
+            bad("physical product has no shipping settings (Shipping in checkout/catalog.py)")
+        if product.download_file:
+            bad("physical product has a download_file; physical products have nothing to download")
     for name in ("landing_path", "thank_you_path"):
         value = getattr(product, name)
         if not (value.startswith("/") and value.endswith("/")):
@@ -111,8 +116,9 @@ def main() -> int:
         html = thanks.read_text()
         if "{{" in html:
             bad(f"thank-you page {product.thank_you_path} still has {{{{PLACEHOLDERS}}}}")
+        kind_hooks = ("data-download-link",) if product.kind is Kind.DIGITAL else ("data-ship-to",)
         for hook in ("data-order-checking", "data-order-found", "data-order-missing", "data-order-error",
-                     "data-download-link", "data-order-email"):
+                     "data-order-email") + kind_hooks:
             if hook not in html:
                 bad(f"thank-you page is missing the {hook} hook that src/checkout.js needs")
         if "noindex" not in html:
