@@ -26,6 +26,7 @@ pod_processor:
 | `CHECKOUT_SITE_URL` | `https://kidneyfoodguide.com`, with no trailing slash |
 | `SUBSCRIBE_ALLOWED_ORIGINS` | `https://kidneyfoodguide.com,https://www.kidneyfoodguide.com` (shared with the waitlist) |
 | `CHECKOUT_DOWNLOADS_DIR` | unset; PDFs are committed in `private_downloads/` |
+| `CHECKOUT_FULFILLMENT_ENABLED` | `true`, needed for physical products: without it paid orders are only logged, never written to the orders and fulfillment sheets. Uses the existing `GOOGLE_*` sheet variables. Added with the Food List Book. |
 
 Website (Railway build variable): `VITE_CHECKOUT_API_URL=https://podprocessor-production.up.railway.app`. This is
 the on/off switch for every buy button. Without it, buttons use their fallback `href` (Zylvie).

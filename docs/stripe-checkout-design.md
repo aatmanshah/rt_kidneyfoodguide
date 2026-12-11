@@ -98,7 +98,7 @@ buttons carry `data-checkout-product="<slug>"`, and a thank-you page (or one sha
    - Switch the 4 CTAs on `/fallrecipes/`, remove the public PDF, and change the campaign email's P.S. link from
      Zylvie to `/fallrecipes/`.
    - Keep the Zylvie product live but unlinked for about 2 weeks as a fallback.
-3. **Food List Book (physical).** Detailed build plan: `.claude/skills/new-product-page/references/physical-products.md`. Add `shipping_address_collection` (US) and a shipping rate on the session.
+3. **Food List Book (physical).** *Built 2026-12-11* ($29 + $5.99 shipping, free at $50+, US only). Details: `.claude/skills/new-product-page/references/physical-products.md`. Add `shipping_address_collection` (US) and a shipping rate on the session.
    In the webhook, turn the Stripe session into the same order row a Zylvie sale writes, skip sessions already
    in the sheet, and write the pending fulfillment row. The EasyPost worker then runs unchanged. Run one live end-to-end order (a real label) before switching the CTAs on `/book/`.
 4. **More product pages.** New pages copy the `/fallrecipes/` pattern. Bundles are just more `line_items`.

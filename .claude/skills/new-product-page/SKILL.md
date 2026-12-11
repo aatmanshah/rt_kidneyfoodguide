@@ -15,12 +15,13 @@ Read it when anything here is unclear, rather than inventing a variation.
 | Kind | Examples | Status | Do this |
 |---|---|---|---|
 | **Digital (PDF)** | cookbooks, guides, seasonal recipe books | **Built and live** | Steps 1 to 7 below, then `references/launch-runbook.md` |
-| **Physical** | the Food List Book (`/book/`), any print item | Not built (phase 3) | Read `references/physical-products.md`. It needs one pod_processor PR first, then the steps below with the changes it lists |
+| **Physical** | the Food List Book (`/book/`), any print item | **Built** (2026-12-11; Food List Book) | Steps 1 to 7 with the changes in `references/physical-products.md` (shipping settings, no PDF, a shipping thank-you page) |
 | **Subscription** | the monthly Defy Dialysis Premium newsletter, memberships | Not built (phase 5) | Read `references/subscriptions.md` **before anything else**: existing subscribers are already Stripe subscriptions that Zylvie created, which changes the plan |
 
-For a physical product or a subscription, tell the user the one-time server work comes first. Offer to do it
+For a subscription, tell the user the one-time server work comes first. Offer to do it
 as its own PR, or to make the page now with buttons still pointing at Zylvie. Never push a physical product or
-subscription through the digital flow: the buyer would pay and get nothing.
+subscription through the digital flow: the buyer would pay and get nothing (the checker refuses a physical product
+without shipping settings).
 
 ## How it works
 
@@ -67,8 +68,9 @@ Repos: website at `/Users/aatman/Documents/Documents/Catalyst Forge LLC/RenalTra
   session), a session can only be paid once, and exactly-once work runs only from the signed webhook.
 - **Paid files are never public.** pod_processor serves them only after Stripe confirms payment. The PDFs are
   committed to the private pod_processor repo; GitHub warns at 50 MB and refuses files over 100 MB.
-- **Webhook only verifies and logs for PDFs.** The user said Encharge tags and Sheets rows aren't needed until
-  email and physical products.
+- **Webhook work by kind.** PDFs: verify and log only (no Encharge tag or Sheets row, per the user). Physical:
+  the orders row plus a NOT_STARTED fulfillment row in the same Google Sheets the Zylvie sales use, skipped if the
+  session id is already there, and only when `CHECKOUT_FULFILLMENT_ENABLED=true`.
 - **Promo codes:** `allow_promotion_codes` is on; codes are made in the Dashboard with no code change.
   Pre-applying a code from a link (`?promo=`) isn't built yet; it needs Stripe's `discounts` parameter, which
   can't be combined with the code box.
