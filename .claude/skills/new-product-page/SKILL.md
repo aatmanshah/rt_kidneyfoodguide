@@ -70,7 +70,7 @@ Repos: website at `/Users/aatman/Documents/Documents/Catalyst Forge LLC/RenalTra
   committed to the private pod_processor repo; GitHub warns at 50 MB and refuses files over 100 MB.
 - **Webhook work by kind.** PDFs: verify and log only (no Encharge tag or Sheets row, per the user). Physical:
   the orders row plus a NOT_STARTED fulfillment row in the same Google Sheets the Zylvie sales use, skipped if the
-  session id is already there, and only when `CHECKOUT_FULFILLMENT_ENABLED=true`.
+  session id is already there, and only when the product has `"fulfillment": true` in `CHECKOUT_FLAGS`.
 - **Promo codes:** `allow_promotion_codes` is on; codes are made in the Dashboard with no code change.
   Pre-applying a code from a link (`?promo=`) isn't built yet; it needs Stripe's `discounts` parameter, which
   can't be combined with the code box.
@@ -84,10 +84,15 @@ Repos: website at `/Users/aatman/Documents/Documents/Catalyst Forge LLC/RenalTra
   prefix before any Stripe call (`sk_test_`/`rk_test_`); `pod_processor/.env` also holds live keys. Anything in
   live mode (prices, webhook endpoints, Railway env vars, real purchases) is in `references/launch-runbook.md`
   for the user, and you do it only if the user asks in this conversation.
-- **Production checkout is already switched on.** A new page with tagged buttons goes live as soon as the
-  website deploys. So pod_processor (with the catalog entry) must be merged and deployed **first**. Otherwise
-  the buttons call a server that doesn't know the product, and buyers see "We couldn't open checkout". Open one
-  PR per repo, and say the merge order in both.
+- **Each product is switched on by `CHECKOUT_FLAGS`** on pod_processor (Railway), a JSON object like
+  `{"harvest-recipes": {"live": true}, "food-list-book": {"live": false, "fulfillment": true}}`
+  (`checkout/flags.py`). A product that isn't `live` gets a 409 from the server, and its buttons fall back to their
+  `href` (Zylvie), so **a new product ships switched off**: the PRs can merge in either order, and the user turns it
+  on in Railway after a live test order. Every new catalog entry needs the user to add it to the variable. Malformed
+  JSON, an unknown slug or flag, or a non-true/false value stops the server from starting, and the health check in
+  `railway.json` keeps the previous deployment serving. Still merge pod_processor first by habit: the site's
+  buttons work either way, but a product the server doesn't know yet answers 404, not 409, so its buttons show
+  "We couldn't open checkout" instead of falling back. Open one PR per repo.
 - Branch from an up-to-date `main` in each repo. Commit and open PRs only when the user asks.
 
 ## The digital product steps (1 to 7)

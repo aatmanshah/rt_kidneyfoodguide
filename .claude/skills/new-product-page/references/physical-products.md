@@ -17,7 +17,7 @@ order the book always pays shipping; the $50 rule matters once multiple copies o
 - Thank-you page: copy `book/thank-you/index.html`, not the PDF template. It has `data-ship-to` and no download link.
 - Run `check_product.py`; it knows physical products (shipping settings required, no PDF, `data-ship-to` hook).
 
-**Local test against the TEST spreadsheet:** start the API with `CHECKOUT_FULFILLMENT_ENABLED=true` and
+**Local test against the TEST spreadsheet:** start the API with `CHECKOUT_FLAGS` giving the product `"live": true, "fulfillment": true` and
 `GOOGLE_SHEET_ID`, `GOOGLE_WORKSHEET_NAME`, `GOOGLE_FULFILLMENT_WORKSHEET_NAME` and
 `GOOGLE_FULFILLMENT_WORKSHEET_EXPECTED_COLUMN_NUMBER` set from their `TEST_...` values in `pod_processor/.env`. Refuse
 to start if `TEST_GOOGLE_SHEET_ID` is empty or equals `GOOGLE_SHEET_ID`. For labels, run
@@ -78,8 +78,8 @@ a shipping row. For Stripe orders, decide from the catalog's `kind`, never by ca
    - Append the orders row (`append_row_by_dict`), then the fulfillment row (`_build_fulfillment_dict(...)` with
      `DeliveryStatus.NOT_STARTED`) to `GOOGLE_FULFILLMENT_WORKSHEET_NAME`.
    - Any failure returns 500 so Stripe retries. The skip check makes the retry safe.
-   - Use a flag such as `CHECKOUT_FULFILLMENT_ENABLED` (default off) so local and sandbox purchases log instead
-     of writing to the real sheet. Tests point at `TEST_GOOGLE_SHEET_ID` through `conftest.py`.
+   - Rows are written only when the product has `"fulfillment": true` in `CHECKOUT_FLAGS`; otherwise the order is
+     logged without the address. Tests point at `TEST_GOOGLE_SHEET_ID` through `conftest.py`.
 4. **Thank-you route:** `GET /public/checkout/sessions/{id}` already returns `paid`. For physical products, return
    the shipping city and state (never the full address) instead of a download URL, so the page can say "Shipping
    to Springfield, IL".

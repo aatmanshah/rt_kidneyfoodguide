@@ -51,6 +51,16 @@ async function startCheckout(event) {
       body: JSON.stringify({ product: button.dataset.checkoutProduct, attemptId }),
     });
     const data = await response.json().catch(() => ({}));
+    // 409 not_live: the product is switched off in pod_processor's CHECKOUT_FLAGS. Send the buyer where the
+    // button pointed before our checkout existed (Zylvie), if it points anywhere real.
+    if (response.status === 409 && data.detail === "not_live") {
+      const fallback = button.getAttribute("href") || "";
+      if (fallback && !fallback.startsWith("#")) {
+        window.location.assign(fallback);
+        return;
+      }
+      throw new Error("not_live");
+    }
     if (!response.ok || !data.url) throw new Error(data.detail || `HTTP ${response.status}`);
     window.location.assign(data.url); // leave `starting` set: the page is navigating away
   } catch (err) {
