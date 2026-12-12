@@ -51,6 +51,16 @@ async function startCheckout(event) {
       body: JSON.stringify({ product: button.dataset.checkoutProduct, attemptId }),
     });
     const data = await response.json().catch(() => ({}));
+    // 409 not_live: the product is switched off in pod_processor's CHECKOUT_FLAGS. Send the buyer where the
+    // button pointed before our checkout existed (Zylvie), if it points anywhere real.
+    if (response.status === 409 && data.detail === "not_live") {
+      const fallback = button.getAttribute("href") || "";
+      if (fallback && !fallback.startsWith("#")) {
+        window.location.assign(fallback);
+        return;
+      }
+      throw new Error("not_live");
+    }
     if (!response.ok || !data.url) throw new Error(data.detail || `HTTP ${response.status}`);
     window.location.assign(data.url); // leave `starting` set: the page is navigating away
   } catch (err) {
@@ -97,10 +107,17 @@ export async function verifyOrder({ checking, found, missing, error }) {
     if (response.status === 404) return show(missing), true;
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const order = await response.json();
-    if (!order.paid || !order.downloadUrl) return show(missing), true;
+    const downloadLinks = found.querySelectorAll("[data-download-link]");
+    // A page with a download button needs a download URL; a shipped product's page has none.
+    if (!order.paid || (downloadLinks.length && !order.downloadUrl)) return show(missing), true;
 
-    for (const link of found.querySelectorAll("[data-download-link]")) {
+    for (const link of downloadLinks) {
       link.href = order.downloadUrl;
+    }
+    const shipTo = found.querySelector("[data-ship-to]");
+    if (shipTo && order.shipTo) {
+      shipTo.textContent = `Shipping to ${order.shipTo}.`;
+      shipTo.hidden = false;
     }
     const emailNote = found.querySelector("[data-order-email]");
     if (emailNote && order.email) {

@@ -26,6 +26,7 @@ pod_processor:
 | `CHECKOUT_SITE_URL` | `https://kidneyfoodguide.com`, with no trailing slash |
 | `SUBSCRIBE_ALLOWED_ORIGINS` | `https://kidneyfoodguide.com,https://www.kidneyfoodguide.com` (shared with the waitlist) |
 | `CHECKOUT_DOWNLOADS_DIR` | unset; PDFs are committed in `private_downloads/` |
+| `CHECKOUT_FLAGS` | **Required; the server won't start without it.** JSON, one entry per product: `{"harvest-recipes": {"live": true}, "food-list-book": {"live": true, "fulfillment": true}}`. `live` lets new checkouts start (off: buttons fall back to Zylvie). `fulfillment` (physical only) writes paid orders to the orders and fulfillment sheets (off: logged only). A product missing from the JSON is off. Bad JSON, unknown product or flag, or a non-true/false value fails the deploy, and the previous deployment keeps serving thanks to the `/health` check in `railway.json`. |
 
 Website (Railway build variable): `VITE_CHECKOUT_API_URL=https://podprocessor-production.up.railway.app`. This is
 the on/off switch for every buy button. Without it, buttons use their fallback `href` (Zylvie).
@@ -39,9 +40,13 @@ lists them.
    a subscription), and a Price with the **same lookup key** as the catalog entry. In the Dashboard the lookup
    key is on the *price*, in its edit screen. Check the price is the right type (one-time for books, recurring
    for subscriptions), in USD, and active. The checkout key can only *read* prices, so it can't create them.
-2. **Merge the pod_processor PR** (catalog entry and committed PDF) and wait for the deploy.
-3. **Merge the website PR** (landing page, thank-you page, Vite entries). It's live the moment it deploys,
-   because the switch is already on.
+2. **Merge the pod_processor PR** (catalog entry and committed PDF) and wait for the deploy. The new product is
+   off until it's in `CHECKOUT_FLAGS`.
+3. **Merge the website PR** (landing page, thank-you page, Vite entries). While the product is off, its buttons go
+   to their fallback link (Zylvie), so this can deploy at any time.
+3a. **Switch it on:** add `"<slug>": {"live": true}` to `CHECKOUT_FLAGS` on Railway (physical products: also
+   `"fulfillment": true`). Saving the variable redeploys pod_processor; if the JSON is wrong the deploy fails and
+   the old one keeps serving, so check the deploy went green. To switch a product off again, set `"live": false`.
 4. **Check production** without creating anything:
    ```bash
    B=https://podprocessor-production.up.railway.app

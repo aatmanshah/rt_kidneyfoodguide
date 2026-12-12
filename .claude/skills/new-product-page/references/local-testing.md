@@ -32,9 +32,13 @@ case "$KEY" in sk_test_*|rk_test_*) ;; *) echo "not a sandbox key"; exit 1;; esa
 STRIPE_CHECKOUT_RESTRICTED_KEY="$KEY" \
 CHECKOUT_SITE_URL=http://localhost:5174 \
 SUBSCRIBE_ALLOWED_ORIGINS=http://localhost:5174 \
+CHECKOUT_FLAGS='{"<slug>": {"live": true}}' \
 STRIPE_WEBHOOK_SECRET="$(stripe listen --print-secret --api-key "$KEY")" \
 venv/bin/python -m uvicorn main:app --port 8000
 ```
+
+`CHECKOUT_FLAGS` is required: the server refuses to start without it. Switch on every product you're testing
+(and only for a physical product tested against the TEST spreadsheet, `"fulfillment": true`).
 
 ## 3. Website on :5174
 

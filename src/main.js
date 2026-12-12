@@ -33,9 +33,10 @@ if (orderChecking && orderFound && orderMissing) {
   verifyOrder({ checking: orderChecking, found: orderFound, missing: orderMissing, error: orderError }).then(
     (handled) => {
       if (handled) return;
-      // Pages built for our own checkout have no real download link to fall back to ("#").
+      // Only the old Zylvie pages have a real file to fall back to. Pages built for our own checkout have "#" or,
+      // for shipped products, no download link at all, so they never claim an order they couldn't check.
       const downloadLink = orderFound.querySelector("[data-download-link]");
-      const hasFallbackFile = !downloadLink || downloadLink.getAttribute("href") !== "#";
+      const hasFallbackFile = !!downloadLink && downloadLink.getAttribute("href") !== "#";
       const looksLikeCheckoutRedirect = hasFallbackFile && window.location.search.length > 1;
       setTimeout(() => {
         orderChecking.hidden = true;

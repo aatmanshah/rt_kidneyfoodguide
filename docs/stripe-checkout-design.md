@@ -98,7 +98,7 @@ buttons carry `data-checkout-product="<slug>"`, and a thank-you page (or one sha
    - Switch the 4 CTAs on `/fallrecipes/`, remove the public PDF, and change the campaign email's P.S. link from
      Zylvie to `/fallrecipes/`.
    - Keep the Zylvie product live but unlinked for about 2 weeks as a fallback.
-3. **Food List Book (physical).** Detailed build plan: `.claude/skills/new-product-page/references/physical-products.md`. Add `shipping_address_collection` (US) and a shipping rate on the session.
+3. **Food List Book (physical).** *Built 2026-12-11* ($29 + $5.99 shipping, free at $50+, US only). Details: `.claude/skills/new-product-page/references/physical-products.md`. Add `shipping_address_collection` (US) and a shipping rate on the session.
    In the webhook, turn the Stripe session into the same order row a Zylvie sale writes, skip sessions already
    in the sheet, and write the pending fulfillment row. The EasyPost worker then runs unchanged. Run one live end-to-end order (a real label) before switching the CTAs on `/book/`.
 4. **More product pages.** New pages copy the `/fallrecipes/` pattern. Bundles are just more `line_items`.
@@ -114,6 +114,7 @@ buttons carry `data-checkout-product="<slug>"`, and a thank-you page (or one sha
 | `STRIPE_CHECKOUT_RESTRICTED_KEY` | Restricted key for checkout: `rk_live_...` in production, with only Checkout Sessions: Write and Prices: Read. Locally the sandbox key (`sk_test_...`) works too. Kept separate from the existing `STRIPE_API_KEY`, which the reconciliation worker uses with the live account. |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` signing secret of the webhook endpoint |
 | `CHECKOUT_SITE_URL` | `https://kidneyfoodguide.com` (`http://localhost:5173` locally); used for return URLs |
+| `CHECKOUT_FLAGS` | Required. Per-product switches as JSON, e.g. `{"harvest-recipes": {"live": true}}`: `live` lets new checkouts start, `fulfillment` (physical only) writes orders to the sheets. Checked at startup; see `pod_processor/checkout/flags.py`. |
 | `CHECKOUT_DOWNLOADS_DIR` | Folder that holds the paid PDFs. Default `private_downloads/`: each PDF is committed to the private repo, un-ignored by name. Only set this if the files move to a volume. |
 | `SUBSCRIBE_ALLOWED_ORIGINS` | Existing; the checkout routes reuse the same Origin allow-list and CORS |
 

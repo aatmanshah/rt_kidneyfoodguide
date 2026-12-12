@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         book: resolve(__dirname, "book/index.html"),
+        bookThankYou: resolve(__dirname, "book/thank-you/index.html"),
         fallrecipes: resolve(__dirname, "fallrecipes/index.html"),
         fallrecipesThankYou: resolve(__dirname, "fallrecipes/thank-you/index.html"),
         renaltracker: resolve(__dirname, "renaltracker/index.html"),
