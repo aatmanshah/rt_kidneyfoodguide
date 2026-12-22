@@ -14,6 +14,8 @@ export default defineConfig({
         fallrecipesThankYou: resolve(__dirname, "fallrecipes/thank-you/index.html"),
         renaltracker: resolve(__dirname, "renaltracker/index.html"),
         renaltrackerPrivacy: resolve(__dirname, "renaltracker/privacy/index.html"),
+        renaltrackerTerms: resolve(__dirname, "renaltracker/terms/index.html"),
+        renaltrackerHealthData: resolve(__dirname, "renaltracker/consumer-health-data/index.html"),
       },
     },
   },
