@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-renaltracker
 .DS_Store
 
 # Local env files (public build-time settings only, but keep them out of commits)

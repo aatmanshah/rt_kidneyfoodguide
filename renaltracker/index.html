@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#08110f" />
+    <!-- @waitlist -->
     <title>RenalTracker: Kidney-friendly meal plans and grocery lists (coming soon)</title>
     <meta
       name="description"
@@ -12,11 +13,22 @@
     />
     <!-- DRAFT: remove this once the page is approved for launch. -->
     <meta name="robots" content="noindex, nofollow" />
+    <!-- @end -->
+    <!-- @launch -->
+    <title>RenalTracker: Kidney-friendly meal plans and grocery lists</title>
+    <meta name="description" content="Answer a few questions and get a multi-day kidney-friendly meal plan, with nutrition for every meal and a grocery list sorted by store department. Your first 2 plans are free." />
+    <link rel="canonical" href="https://renaltracker.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RenalTracker" />
+    <meta property="og:url" content="https://renaltracker.com/" />
+    <meta property="og:title" content="Kidney-friendly meal plans and grocery lists, made for you" />
+    <meta property="og:description" content="Answer a few questions and get a multi-day kidney-friendly meal plan, with nutrition for every meal and a grocery list sorted by store department. Your first 2 plans are free." />
+    <!-- @end -->
     <link rel="icon" type="image/png" sizes="200x200" href="/images/renaltracker-favicon.png" />
     <link rel="apple-touch-icon" href="/images/renaltracker-favicon.png" />
 
     <!--
-      Intentionally NO analytics, tag manager or third-party fonts on this draft. The only network call is the
+      Intentionally NO analytics, tag manager or third-party fonts on this page. The only network call is the
       optional waitlist POST to our own API (renaltracker/waitlist.js), and only when VITE_WAITLIST_URL is set.
       Fonts (Inter, Source Serif 4) are served from this site, the same two the RenalTracker app uses.
     -->
@@ -43,6 +55,14 @@
       Skip to content
     </a>
 
+    <!-- renaltracker.com used to open the blog, so people who came for its articles see the way there first. -->
+    <aside aria-label="Our blog" class="border-b border-brand-700 bg-brand-800 text-center text-base text-brand-100">
+      <a href="https://blog.renaltracker.com/" class="group flex min-h-11 flex-wrap items-center justify-center gap-x-2 px-4 py-2 hover:text-white">
+        <span>Looking for articles?</span>
+        <span class="font-semibold text-white underline underline-offset-4 group-hover:decoration-2">Read our blog<span aria-hidden="true">&nbsp;&rarr;</span></span>
+      </a>
+    </aside>
+
     <header class="border-b border-brand-100 bg-cream-50 dark:border-brand-700 dark:bg-brand-900">
       <div class="container-page flex items-center justify-between gap-4 py-4">
         <a href="#top" class="flex min-w-0 items-center" aria-label="RenalTracker home">
@@ -60,16 +80,24 @@
           <a href="#safety" class="text-brand-700 hover:text-brand-900 hover:underline dark:text-brand-200 dark:hover:text-white">Safety</a>
           <a href="https://blog.renaltracker.com" class="text-brand-700 hover:text-brand-900 hover:underline dark:text-brand-200 dark:hover:text-white">Blog</a>
         </nav>
+        <!-- @waitlist -->
         <span class="badge shrink-0 whitespace-nowrap dark:bg-brand-800 dark:text-brand-100">Coming soon</span>
+        <!-- @end -->
+        <!-- @launch -->
+        <div class="flex shrink-0 items-center gap-4 whitespace-nowrap">
+          <a href="https://app.renaltracker.com/" class="inline-flex min-h-11 items-center px-2 text-base font-semibold text-brand-700 hover:text-brand-900 hover:underline dark:text-brand-100 dark:hover:text-white">Sign in</a>
+          <a href="https://app.renaltracker.com/" class="btn-primary hidden !bg-accent-700 !px-5 !py-2.5 !text-base hover:!bg-accent-800 sm:inline-flex">Get started</a>
+        </div>
+        <!-- @end -->
       </div>
     </header>
 
     <main id="main">
       <!-- ======================= HERO ======================= -->
-      <section id="top" class="section !pb-12 sm:!pb-20">
-        <div class="container-page grid items-center gap-12 lg:grid-cols-2">
+      <section id="top" class="section !pt-7 !pb-12 sm:!pt-10 sm:!pb-20 lg:!pt-12">
+        <div class="container-page grid items-start gap-12 lg:grid-cols-2">
           <div>
-            <h1 class="section-title dark:text-white">
+            <h1 class="section-title !mt-0 dark:text-white">
               A kidney-friendly meal plan and grocery list, made <em class="text-brand-300">for you</em><span class="text-[0.85em] text-brand-300">.</span>
             </h1>
             <p class="section-lede dark:text-brand-100">
@@ -84,9 +112,17 @@
               <li class="rounded-full border border-brand-600 bg-brand-800 px-3 py-1 text-sm font-medium text-brand-100">High blood pressure</li>
             </ul>
             <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <!-- @waitlist -->
               <a href="#coming-soon" data-waitlist-cta class="btn-primary !bg-accent-700 hover:!bg-accent-800">Waitlist coming soon</a>
+              <!-- @end -->
+              <!-- @launch -->
+              <a href="https://app.renaltracker.com/" class="btn-primary !bg-accent-700 hover:!bg-accent-800">Get started</a>
+              <!-- @end -->
               <a href="#how-it-works" class="btn-secondary dark:!border-brand-600 dark:!bg-transparent dark:!text-brand-50 dark:hover:!bg-brand-800">See how it works</a>
             </div>
+            <!-- @launch -->
+            <p class="mt-4 text-base font-medium text-brand-100">Your first 2 plans are free. No card needed.</p>
+            <!-- @end -->
             <p class="mt-5 max-w-xl text-sm leading-relaxed text-brand-800/80 dark:text-brand-200">
               Meals and nutrition numbers are AI-assisted estimates that use guidance reviewed by renal dietitians. See
               the <a href="#disclaimer" class="font-medium underline underline-offset-2">disclaimer</a>.
@@ -456,6 +492,7 @@
         </div>
       </section>
 
+      <!-- @waitlist -->
       <!-- ======================= COMING SOON / WAITLIST ======================= -->
       <!--
         Waitlist. The form is wired to pod_processor (POST /public/waitlist) through renaltracker/waitlist.js, but it is
@@ -549,6 +586,26 @@
           </div>
         </div>
       </section>
+      <!-- @end -->
+      <!-- @launch -->
+      <!-- ======================= GET STARTED ======================= -->
+      <section id="get-started" class="section" aria-labelledby="start-title">
+        <div class="container-page">
+          <div class="mx-auto max-w-2xl rounded-3xl bg-brand-800 p-6 text-center text-white shadow-lg ring-1 ring-white/10 sm:p-12">
+            <p class="text-sm font-semibold uppercase tracking-wide text-brand-200">Free to start</p>
+            <h2 id="start-title" class="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Make your first kidney-friendly meal plan.</h2>
+            <p class="mt-4 text-lg leading-relaxed text-brand-100">
+              Answer a few questions in about 2 minutes. Your first 2 plans are free, with no card needed.
+            </p>
+            <a href="https://app.renaltracker.com/" class="btn-primary mt-8 !bg-accent-700 hover:!bg-accent-800">Get started</a>
+            <p class="mt-5 text-base text-brand-200">
+              Already have an account?
+              <a href="https://app.renaltracker.com/" class="inline-flex min-h-11 items-center font-semibold text-brand-100 underline underline-offset-2 hover:text-white">Sign in</a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- @end -->
 
       <!-- ======================= DISCLAIMER ======================= -->
       <section id="disclaimer" class="pb-16 sm:pb-24" aria-labelledby="disclaimer-title">
@@ -572,7 +629,12 @@
     <footer class="border-t border-brand-100 bg-white dark:border-brand-700 dark:bg-brand-900">
       <div class="container-page py-10 text-center text-sm text-brand-800/80 dark:text-brand-200">
         <p class="font-semibold text-brand-800 dark:text-white">RenalTracker</p>
+        <!-- @waitlist -->
         <p class="mt-1">&copy; 2026 RenalTracker. All rights reserved. Draft page, not yet published.</p>
+        <!-- @end -->
+        <!-- @launch -->
+        <p class="mt-1">&copy; 2026 RenalTracker. All rights reserved.</p>
+        <!-- @end -->
         <p class="mt-1">AI-generated estimates only. Not a substitute for medical advice from your care team.</p>
         <p class="mt-1">
           <a href="/renaltracker/privacy/" class="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-900 dark:text-brand-100 dark:hover:text-white">Privacy Policy</a>
@@ -583,6 +645,8 @@
         </p>
       </div>
     </footer>
+    <!-- @waitlist -->
     <script type="module" src="/renaltracker/waitlist.js"></script>
+    <!-- @end -->
   </body>
 </html>
